@@ -7,7 +7,7 @@ export function generateStaticParams() {
   const articles = listArticles();
   if (articles.length === 0) {
     throw new Error(
-      "Add at least one file in content/articles. The articles route needs one page to build. content/articles/sample-article.mdx is the example.",
+      "Add at least one file in content/articles. The articles route needs one page to build.",
     );
   }
   return articles.map((article) => ({ slug: article.slug }));
