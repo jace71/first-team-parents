@@ -575,6 +575,15 @@ a:hover { color: var(--color-accent-hover); }
   margin: var(--space-7) 0 var(--space-4);
   color: var(--color-text);
 }
+.guide-body > h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 650;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  margin: var(--space-6) 0 var(--space-3);
+  color: var(--color-text);
+}
 
 /* Term cards */
 .term-grid {
@@ -833,6 +842,7 @@ tbody tr:last-child td { border-bottom: none; }
   .term-grid { grid-template-columns: 1fr; }
   .table-scroll-hint { display: block; }
   .guide-main h2 { margin-top: var(--space-6); }
+  .guide-body > h3 { margin-top: var(--space-5); }
 }
 
 @media (max-width: 480px) {
@@ -844,6 +854,15 @@ tbody tr:last-child td { border-bottom: none; }
 .guide-body > ul,
 .guide-body > ol {
   max-width: var(--width-prose);
+}
+/* Real articles only. Chapter tables keep the single-line row header.
+   Article row labels are full phrases, so they wrap inside the same table. */
+.article-body .table-wrap tbody th {
+  white-space: normal;
+  min-width: 10rem;
+}
+.article-body > .next-box {
+  margin-bottom: var(--space-6);
 }
 .guide-body > p { margin: 0 0 1rem; }
 /* Checklist is also a ul. Leave its own rules (no bullet, no extra indent)

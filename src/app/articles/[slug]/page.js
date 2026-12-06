@@ -36,8 +36,32 @@ export default async function ArticlePage({ params }) {
   const article = getArticle(slug);
   if (!article) notFound();
 
+  const jsonLd =
+    article.faq.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: article.faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <GuideLayout>
+      {jsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
       <div className="prose-block">
         {article.placeholder ? (
           <p className="sample-note">
@@ -50,7 +74,13 @@ export default async function ArticlePage({ params }) {
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
       </div>
-      <div className="guide-body">{await renderBody(article.body)}</div>
+      <div
+        className={
+          article.placeholder ? "guide-body" : "guide-body article-body"
+        }
+      >
+        {await renderBody(article.body)}
+      </div>
     </GuideLayout>
   );
 }
