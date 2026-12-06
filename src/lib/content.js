@@ -51,6 +51,27 @@ function requiredText(value, filePath, field) {
   return value.trim();
 }
 
+// Optional. The visible FAQ stays in the article. This copy is only for
+// FAQPage JSON-LD, and only articles that set it get the script tag.
+function readFaq(value, filePath) {
+  if (value == null) return [];
+  if (!Array.isArray(value)) {
+    throw new Error(`${filePath} has a faq that is not a list.`);
+  }
+  return value.map((item, index) => {
+    const label = `faq item ${index + 1}`;
+    if (item == null || typeof item !== "object" || Array.isArray(item)) {
+      throw new Error(
+        `${filePath} ${label} must have a question and an answer.`,
+      );
+    }
+    return {
+      question: requiredText(item.question, filePath, `a question for ${label}`),
+      answer: requiredText(item.answer, filePath, `an answer for ${label}`),
+    };
+  });
+}
+
 function readDocument(filePath, folder) {
   const filename = path.basename(filePath);
   const slug = filename.replace(/\.mdx?$/, "");
@@ -86,6 +107,7 @@ function readDocument(filePath, folder) {
     lede: typeof data.lede === "string" ? data.lede.trim() : "",
     date,
     placeholder: data.placeholder === true,
+    faq: readFaq(data.faq, filePath),
     // The Markdown body, compiled later by renderBody.
     body: content,
   };
