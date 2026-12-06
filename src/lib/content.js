@@ -154,8 +154,8 @@ export function formatDate(iso) {
 }
 
 // Compiles one file's body into React. Markdown tables, lists, and links
-// work, and the tags in mdxComponents (Card, Checklist, Next, and so on)
-// are available with no import line in the file.
+// work, and the tags in mdxComponents (Card, Checklist, Next, CostCalculator,
+// and so on) are available with no import line in the file.
 export async function renderBody(source) {
   const development = process.env.NODE_ENV === "development";
   const { default: Content } = await evaluate(source, {
