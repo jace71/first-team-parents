@@ -1249,6 +1249,11 @@ h2.cost-title {
   body:has(.cost-calc) .cost-no-print {
     display: none !important;
   }
+  /* The sidebar is the first grid column. Once it is hidden, the article
+     would fall into that narrow track. Print the page as one column. */
+  body:has(.cost-calc) .guide-shell {
+    display: block;
+  }
   .cost-calc { margin: 0; }
   .cost-calc-grid { display: block !important; }
   .cost-summary { position: static !important; }
