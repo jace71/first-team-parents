@@ -136,6 +136,6 @@ date: "2026-11-10"
 The article starts here.
 ```
 
-`content/articles/sample-article.mdx` is a labeled placeholder. Delete it once a real article is in the folder. The articles section needs at least one file in order to build.
+The articles section needs at least one file in order to build. `content/articles/travel-baseball-cost-per-year.mdx` is a finished article.
 
 Internal links start with `/`, for example `/costs`. Do not use the old `.html` names.

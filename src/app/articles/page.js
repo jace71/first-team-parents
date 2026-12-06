@@ -20,8 +20,7 @@ export default function ArticlesPage() {
         <p className="page-dek">Longer reads, added one file at a time.</p>
         <p className="page-lede">
           The main guides stay short. An article is for one question that needs
-          more room. A piece marked Sample is a placeholder, not a finished
-          guide.
+          more room.
         </p>
       </div>
       {articles.length === 0 ? (
