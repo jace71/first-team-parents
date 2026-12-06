@@ -1,10 +1,12 @@
 // Tags a content file can use without an import.
 // Markdown covers paragraphs, headings, lists, links, and tables.
 // These match the interior pieces in the approved preview:
-// term cards, the comparison table, the checklist, and the sage callout.
+// term cards, the comparison table, the checklist, the sage callout,
+// and the season budget worksheet.
 
 import { Children, cloneElement, isValidElement } from "react";
 import Link from "next/link";
+import CostCalculator from "./CostCalculator";
 
 export function MdxLink({ href = "", children }) {
   if (href.startsWith("/")) {
@@ -151,4 +153,5 @@ export const mdxComponents = {
   Next,
   NextLinks,
   NextLink,
+  CostCalculator,
 };
