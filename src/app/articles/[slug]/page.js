@@ -28,6 +28,14 @@ export async function generateMetadata({ params }) {
     path: `/articles/${slug}`,
     type: "article",
     publishedTime: `${article.date}T00:00:00.000Z`,
+    image: article.coverImage
+      ? {
+          url: article.coverImage,
+          width: article.coverWidth,
+          height: article.coverHeight,
+          alt: article.coverAlt || article.title,
+        }
+      : undefined,
   });
 }
 

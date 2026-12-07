@@ -31,7 +31,8 @@ const shareImage = {
 };
 
 // `path` is a site path such as "/" or "/costs". metadataBase turns it
-// into an absolute URL on the canonical host.
+// into an absolute URL on the canonical host. `image` replaces the shared
+// pennant on pages that have their own picture, such as an article cover.
 export function pageMetadata({
   title,
   description,
@@ -40,7 +41,9 @@ export function pageMetadata({
   absoluteTitle = false,
   type = "website",
   publishedTime,
+  image,
 }) {
+  const socialImage = image || shareImage;
   const socialTitle = absoluteTitle ? title : `${title}${titleSuffix}`;
   const openGraph = {
     title: socialTitle,
@@ -49,7 +52,7 @@ export function pageMetadata({
     siteName: site.name,
     locale: "en_US",
     type,
-    images: [shareImage],
+    images: [socialImage],
   };
 
   if (publishedTime) {
@@ -67,7 +70,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: [shareImage],
+      images: [socialImage],
     },
   };
 
