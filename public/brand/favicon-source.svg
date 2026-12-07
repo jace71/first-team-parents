@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  First Team Parents favicon source.
+  White "FTP" in Instrument Sans Bold, condensed on the font's width axis,
+  on the pennant blue #0043B0. The footer pennant's own lettering does not
+  stay readable at 16px, so the tab icon uses the site's display face.
+  apple-icon.png is the same letters on a full-bleed square; iOS rounds it.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img">
+  <title>First Team Parents</title>
+  <rect width="512" height="512" rx="112.64" fill="#0043B0"/>
+  <g fill="#FFFFFF" transform="translate(256 256) scale(0.32768 -0.32768) translate(-689.00 -360.00)">
+    <path d="M50 0V720H192V0ZM122 286V396H348V286ZM122 610V720H358V610Z" transform="translate(0.00 0)"/>
+    <path d="M144 0V610H10V720H420V610H286V0Z" transform="translate(420.00 0)"/>
+    <path d="M50 0V720H231Q297.68 720 346.34 692.5Q395 665 421.5 614.5Q448 564 448 494Q448 425 422 375Q396 325 347.34 298Q298.68 271 231 271H160V381H228Q267 381 286.5 408.5Q306 436 306 495.5Q306 555 286.5 582.5Q267 610 228 610H192V0Z" transform="translate(880.00 0)"/>
+  </g>
+</svg>
