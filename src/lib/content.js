@@ -6,9 +6,11 @@
 // the next time the site builds. No database and no CMS.
 //
 // Frontmatter (the block between --- lines at the top of a file) holds the
-// title and description. The rest of the file is Markdown, plus a few tags
-// such as <Card> when a page needs the designed cards or tables. Those tags
-// are provided in src/components/mdx-components.js — authors do not import them.
+// title and description. An article can also set coverImage (a path under
+// public, such as /images/articles/photo.webp) and coverAlt. The rest of the
+// file is Markdown, plus a few tags such as <Card> when a page needs the
+// designed cards or tables. Those tags are provided in
+// src/components/mdx-components.js — authors do not import them.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -72,6 +74,130 @@ function readFaq(value, filePath) {
   });
 }
 
+// Optional article cover. coverImage is a file in public/. Width and height
+// come from the file so next/image can reserve the right aspect ratio.
+function readCover(data, filePath) {
+  const coverImage =
+    typeof data.coverImage === "string" ? data.coverImage.trim() : "";
+  const coverAlt = typeof data.coverAlt === "string" ? data.coverAlt.trim() : "";
+  if (!coverImage) {
+    return { coverImage: "", coverAlt, coverWidth: 0, coverHeight: 0 };
+  }
+  if (
+    !/^\/(?!\/)/.test(coverImage) ||
+    coverImage.includes("\\") ||
+    coverImage.includes("..")
+  ) {
+    throw new Error(
+      `${filePath} coverImage must be a path inside public, starting with /, such as /images/articles/photo.webp.`,
+    );
+  }
+  const { width, height } = readPublicImageSize(coverImage, filePath);
+  return { coverImage, coverAlt, coverWidth: width, coverHeight: height };
+}
+
+function readPublicImageSize(publicPath, filePath) {
+  const publicRoot = path.resolve(process.cwd(), "public");
+  const resolved = path.resolve(publicRoot, publicPath.replace(/^\/+/, ""));
+  if (resolved !== publicRoot && !resolved.startsWith(`${publicRoot}${path.sep}`)) {
+    throw new Error(`${filePath} coverImage must stay inside public/.`);
+  }
+  if (!fs.existsSync(resolved)) {
+    throw new Error(
+      `${filePath} coverImage ${publicPath} was not found in public/.`,
+    );
+  }
+  const file = fs.openSync(resolved, "r");
+  try {
+    const length = Math.min(fs.fstatSync(file).size, 512 * 1024);
+    const buffer = Buffer.alloc(length);
+    const read = fs.readSync(file, buffer, 0, length, 0);
+    const size = imageSize(buffer.subarray(0, read));
+    if (!size) {
+      throw new Error(
+        `${filePath} coverImage must be a PNG, JPEG, or WebP so the page can reserve its width and height.`,
+      );
+    }
+    return size;
+  } finally {
+    fs.closeSync(file);
+  }
+}
+
+function imageSize(buffer) {
+  if (
+    buffer.length >= 24 &&
+    buffer.toString("ascii", 0, 4) === "RIFF" &&
+    buffer.toString("ascii", 8, 12) === "WEBP"
+  ) {
+    const chunk = buffer.toString("ascii", 12, 16);
+    if (chunk === "VP8X" && buffer.length >= 30) {
+      return {
+        width: 1 + buffer.readUIntLE(24, 3),
+        height: 1 + buffer.readUIntLE(27, 3),
+      };
+    }
+    if (
+      chunk === "VP8 " &&
+      buffer.length >= 30 &&
+      buffer[23] === 0x9d &&
+      buffer[24] === 0x01 &&
+      buffer[25] === 0x2a
+    ) {
+      return {
+        width: buffer.readUInt16LE(26) & 0x3fff,
+        height: buffer.readUInt16LE(28) & 0x3fff,
+      };
+    }
+    if (chunk === "VP8L" && buffer.length >= 25 && buffer[20] === 0x2f) {
+      const bits = buffer.readUInt32LE(21);
+      return {
+        width: (bits & 0x3fff) + 1,
+        height: ((bits >> 14) & 0x3fff) + 1,
+      };
+    }
+  }
+
+  if (
+    buffer.length >= 24 &&
+    buffer[0] === 0x89 &&
+    buffer.toString("ascii", 1, 4) === "PNG"
+  ) {
+    return {
+      width: buffer.readUInt32BE(16),
+      height: buffer.readUInt32BE(20),
+    };
+  }
+
+  if (buffer.length >= 4 && buffer[0] === 0xff && buffer[1] === 0xd8) {
+    let index = 2;
+    while (index + 8 < buffer.length) {
+      if (buffer[index] !== 0xff) return null;
+      while (buffer[index] === 0xff) index += 1;
+      const marker = buffer[index];
+      index += 1;
+      if (marker === 0xd9 || marker === 0xda) return null;
+      if (marker >= 0xd0 && marker <= 0xd7) continue;
+      if (index + 1 >= buffer.length) return null;
+      const segmentLength = buffer.readUInt16BE(index);
+      const isStartOfFrame =
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf);
+      if (isStartOfFrame && index + 6 < buffer.length) {
+        return {
+          height: buffer.readUInt16BE(index + 3),
+          width: buffer.readUInt16BE(index + 5),
+        };
+      }
+      index += segmentLength;
+    }
+  }
+
+  return null;
+}
+
 function readDocument(filePath, folder) {
   const filename = path.basename(filePath);
   const slug = filename.replace(/\.mdx?$/, "");
@@ -98,6 +224,11 @@ function readDocument(filePath, folder) {
       ? data.metaTitle.trim()
       : title;
 
+  const cover =
+    folder === "articles"
+      ? readCover(data, filePath)
+      : { coverImage: "", coverAlt: "", coverWidth: 0, coverHeight: 0 };
+
   return {
     slug,
     title,
@@ -108,6 +239,10 @@ function readDocument(filePath, folder) {
     date,
     placeholder: data.placeholder === true,
     faq: readFaq(data.faq, filePath),
+    coverImage: cover.coverImage,
+    coverAlt: cover.coverAlt,
+    coverWidth: cover.coverWidth,
+    coverHeight: cover.coverHeight,
     // The Markdown body, compiled later by renderBody.
     body: content,
   };

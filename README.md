@@ -122,7 +122,7 @@ Start here (`content/pages/start-here.mdx`) and Costs (`content/pages/costs.mdx`
 ## Add an article
 
 1. Create `content/articles/your-question.mdx`. The address will be `/articles/your-question`.
-2. Frontmatter needs `title`, `description`, and `date` as `YYYY-MM-DD`. `dek` is optional. Set `placeholder: true` only for a sample that should wear the Sample label.
+2. Frontmatter needs `title`, `description`, and `date` as `YYYY-MM-DD`. `dek` is optional. `coverImage` is an optional path under `public` (for example `/images/articles/photo.webp`) and `coverAlt` describes that picture. The newest article is the card on the homepage. Set `placeholder: true` only for a sample that should wear the Sample label.
 3. Write the article under the frontmatter, the same way as a guide. It is listed on `/articles`, newest date first.
 
 ```md
@@ -131,6 +131,8 @@ title: "One question, answered plainly"
 description: "The sentence that shows on the articles list."
 dek: "The line under the title."
 date: "2026-11-10"
+coverImage: "/images/articles/photo.webp"
+coverAlt: "A short description of the picture."
 ---
 
 The article starts here.

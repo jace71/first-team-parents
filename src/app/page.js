@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { listArticles } from "@/lib/content";
 import { defaultDescription, defaultTitle, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -51,24 +53,66 @@ const topics = [
   },
 ];
 
+function LatestArticleCard({ article }) {
+  const href = `/articles/${article.slug}`;
+  const hasCover = Boolean(article.coverImage);
+
+  return (
+    <article
+      className={
+        hasCover ? "card hero-article" : "card hero-article hero-article-plain"
+      }
+    >
+      {hasCover ? (
+        <Image
+          className="hero-article-image"
+          src={article.coverImage}
+          alt={article.coverAlt || article.title}
+          width={article.coverWidth}
+          height={article.coverHeight}
+          sizes="(min-width: 1280px) 40rem, (min-width: 960px) calc(100vw - 40rem), (min-width: 881px) calc(100vw - 6rem), calc(100vw - 2.5rem)"
+          preload
+          style={{ width: "100%", height: "auto" }}
+        />
+      ) : null}
+      <div className="hero-article-body">
+        <p className="kicker kicker-sage">Latest article</p>
+        <h2>
+          <Link href={href}>{article.title}</Link>
+        </h2>
+        <p className="hero-article-summary">{article.description}</p>
+        <Link className="card-link" href={href}>
+          Read the article <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
+  // Same order as /articles: newest date first, then title.
+  const latest = listArticles()[0] ?? null;
+
   return (
     <main id="main">
-      <section className="hero">
-        <h1>A practical guide to travel and club sports, written for parents.</h1>
-        <p className="hero-dek">
-          Practical, honest information for parents navigating travel and club
-          sports — costs, tryouts, choosing a program, and family life, without
-          the sales pitch.
-        </p>
-        <div className="btn-row">
-          <Link className="btn btn-primary" href="/start-here">
-            Start here
-          </Link>
-          <a className="btn btn-secondary" href="#topics">
-            Browse topics
-          </a>
+      <section className={latest ? "hero hero-with-feature" : "hero"}>
+        <div className="hero-copy">
+          <h1>A practical guide to travel and club sports, written for parents.</h1>
+          <p className="hero-dek">
+            Practical, honest information for parents navigating travel and club
+            sports — costs, tryouts, choosing a program, and family life, without
+            the sales pitch.
+          </p>
+          <div className="btn-row">
+            <Link className="btn btn-primary" href="/start-here">
+              Start here
+            </Link>
+            <a className="btn btn-secondary" href="#topics">
+              Browse topics
+            </a>
+          </div>
         </div>
+        {latest ? <LatestArticleCard article={latest} /> : null}
       </section>
 
       <section className="section" id="topics" aria-labelledby="topics-heading">
