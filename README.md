@@ -28,7 +28,8 @@ npm run build
 - `src/lib/site.js` — the eight chapters, in order, and the coming-soon text for chapters that do not have a file yet.
 - `content/pages` — the guides (Start here, Costs, and the rest as they are written).
 - `content/articles` — longer pieces, listed at `/articles`.
-- `public` — the pennant logos. `src/fonts` — Instrument Sans (titles) and Inter (body).
+- `content/reviews` — short gear reviews, listed at `/gear`. The Amazon Associates tag lives in `src/lib/affiliate.js`.
+- `public` — the pennant logos. `src/fonts` — Instrument Sans (titles) and Inter (body). Review photos, when a review has one, go in `public/images/reviews`.
 
 ## Add a guide page
 
@@ -139,3 +140,17 @@ The article starts here.
 The articles section needs at least one file in order to build. `content/articles/travel-baseball-cost-per-year.mdx` is a finished article.
 
 Internal links start with `/`, for example `/costs`. Do not use the old `.html` names.
+
+## Add a review
+
+Gear reviews are short: an overview and a link to buy. There is no product database. A new review is a new file, the same way a guide is.
+
+1. Copy `content/reviews/_example.mdx.template` to `content/reviews/your-slug.mdx`. The filename is the last part of the address. `content/reviews/sideline-chair.mdx` with `category: for-parents` becomes `/gear/for-parents/sideline-chair`. Use lowercase letters, numbers, and hyphens. The template ends in `.template`, not `.mdx`, so it is never published. Do not rename the template itself.
+2. Set `category` to one of: `baseball-softball`, `soccer`, `basketball`, `volleyball`, `for-parents`.
+3. Set `asin` to the product’s Amazon ASIN (the 10-character code in the product URL). The buy button is built as `https://www.amazon.com/dp/<ASIN>?tag=<tag>`. The tag is set in `src/lib/affiliate.js`. A host can override it with the `NEXT_PUBLIC_AMAZON_TAG` environment variable. If you already have a full Amazon URL, set `affiliateUrl` instead of `asin`. On an `amazon.com` link, the tag is added when the URL does not already have one.
+4. Set `usedIt` to `true` if you have used the item, or `false` if the overview is from the manufacturer’s details. That choice is shown on the review.
+5. Write a short overview under the frontmatter. Do not put a price, a star rating, or a score in the file. The page does not display prices.
+6. Set `draft` to `false` when the review should go live. While it is `true`, the review is left out of the site and the sitemap.
+7. Commit and push. The next build publishes the review. Gear is added to the header and the footer once at least one review is not a draft. Until then, `/gear` and the category pages stay up with an empty state.
+
+A photo is optional. Put a local one in `public/images/reviews` and set `image` to `/images/reviews/your-photo.jpg`, or use an `https://m.media-amazon.com/images/...` URL. When you set `image`, also set `imageAlt`. Remove both lines if there is no photo. The buy button can also be written in the overview as `<AmazonButton asin="B0XXXXXXXX" />` or `<ProductCard />`. The page already renders a product card from the frontmatter, so the overview usually does not need either tag.

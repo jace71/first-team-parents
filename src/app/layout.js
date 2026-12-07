@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleAnalyticsPageView from "@/components/GoogleAnalyticsPageView";
 import { gaMeasurementId } from "@/lib/analytics";
+import { hasPublishedReviews } from "@/lib/content";
 import { defaultDescription, defaultTitle, siteUrl, titleSuffix } from "@/lib/seo";
 import "./globals.css";
 
@@ -46,15 +47,19 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  // Gear stays out of the nav until a non-draft review exists. This runs
+  // while the static pages are built, so the header matches the files.
+  const showGear = hasPublishedReviews();
+
   return (
     <html lang="en" className={`${instrument.variable} ${inter.variable}`}>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Header showGear={showGear} />
         {children}
-        <Footer />
+        <Footer showGear={showGear} />
       </body>
       <GoogleAnalytics gaId={gaMeasurementId} />
       <GoogleAnalyticsPageView />

@@ -3,10 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { homeNav, site } from "@/lib/site";
+import { amazonAssociateFooter } from "@/lib/gear";
+import { homeNav, site, withGearNav } from "@/lib/site";
 
-export default function Footer() {
+function footerCurrent(item, pathname) {
+  if (item.href === "/gear") {
+    return pathname === "/gear" || pathname.startsWith("/gear/");
+  }
+  return pathname === item.href;
+}
+
+export default function Footer({ showGear = false }) {
   const pathname = usePathname();
+  const items = withGearNav(homeNav, showGear);
 
   return (
     <footer className="site-footer">
@@ -32,11 +41,11 @@ export default function Footer() {
         <div>
           <nav className="footer-nav" aria-label="Footer">
             <ul>
-              {homeNav.map((item) => (
+              {items.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={pathname === item.href ? "page" : undefined}
+                    aria-current={footerCurrent(item, pathname) ? "page" : undefined}
                   >
                     {item.label}
                   </Link>
@@ -45,6 +54,7 @@ export default function Footer() {
             </ul>
           </nav>
           <p className="footer-meta">{site.footerMeta}</p>
+          <p className="footer-associate">{amazonAssociateFooter}</p>
         </div>
       </div>
     </footer>

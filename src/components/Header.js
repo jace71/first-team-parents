@@ -4,12 +4,15 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { chapters, homeNav, shortNav } from "@/lib/site";
+import { chapters, homeNav, shortNav, withGearNav, withGearShortNav } from "@/lib/site";
 
 function isCurrent(item, pathname, isHome) {
   if (isHome) return false;
   if (item.key === "articles") {
     return pathname === "/articles" || pathname.startsWith("/articles/");
+  }
+  if (item.key === "gear") {
+    return pathname === "/gear" || pathname.startsWith("/gear/");
   }
   if (item.key === "about") return pathname === "/about";
   if (item.key === "guide") {
@@ -21,15 +24,17 @@ function isCurrent(item, pathname, isHome) {
   return pathname === item.href;
 }
 
-export default function Header() {
+export default function Header({ showGear = false }) {
   const pathname = usePathname();
   // Remount when the address changes so the phone menu starts closed.
-  return <HeaderBar key={pathname} pathname={pathname} />;
+  return <HeaderBar key={pathname} pathname={pathname} showGear={showGear} />;
 }
 
-function HeaderBar({ pathname }) {
+function HeaderBar({ pathname, showGear }) {
   const isHome = pathname === "/";
-  const items = isHome ? homeNav : shortNav;
+  const items = isHome
+    ? withGearNav(homeNav, showGear)
+    : withGearShortNav(shortNav, showGear);
   const [open, setOpen] = useState(false);
 
   return (
