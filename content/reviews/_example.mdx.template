@@ -1,0 +1,30 @@
+---
+# Copy this file to content/reviews/your-slug.mdx and replace every placeholder.
+# This file is not .mdx, so the site never builds it.
+# category is one of: baseball-softball, soccer, basketball, volleyball, for-parents.
+title: "Short review title"
+description: "One sentence for the review list and for search results."
+category: "baseball-softball"
+# Publication date, written as YYYY-MM-DD.
+date: "2026-01-01"
+# 10-character Amazon ASIN. The buy link is built from this.
+asin: "B0XXXXXXXX"
+# Optional full URL, used instead of asin. On amazon.com the Associates tag is added when it is missing.
+# affiliateUrl: "https://www.amazon.com/dp/B0XXXXXXXX"
+productName: "Product name as sold"
+# Optional.
+brand: "Brand name"
+# Optional. Remove image and imageAlt when you do not have a photo.
+# A local file lives in public/images/reviews. An Amazon image must be an https://m.media-amazon.com/images URL.
+image: "/images/reviews/your-photo.jpg"
+imageAlt: "What the photo shows."
+# Optional short list.
+goodFor:
+  - "A short phrase for who it suits"
+# true if you have used the item. false means the overview is from manufacturer details.
+usedIt: false
+# true hides the review from the site and the sitemap. Set false when it should publish.
+draft: true
+---
+
+A short overview. Say what the item is. Do not add a price, a star rating, or a claim you have not checked.

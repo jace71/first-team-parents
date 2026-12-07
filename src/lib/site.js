@@ -72,6 +72,22 @@ export const chapters = [
 
 export const articlesNav = { href: "/articles", label: "Articles" };
 
+// The layout adds this to the header and footer only when a published
+// review exists. The pages themselves stay up either way.
+export const gearNav = { href: "/gear", label: "Gear", key: "gear" };
+
+export function withGearNav(items, showGear) {
+  if (!showGear) return items;
+  return [...items, gearNav];
+}
+
+export function withGearShortNav(items, showGear) {
+  if (!showGear) return items;
+  const aboutIndex = items.findIndex((item) => item.key === "about");
+  if (aboutIndex < 0) return [...items, gearNav];
+  return [...items.slice(0, aboutIndex), gearNav, ...items.slice(aboutIndex)];
+}
+
 // Full topic list on the homepage header and in the footer on every page.
 export const homeNav = [
   ...chapters.map((chapter) => ({

@@ -7,6 +7,7 @@
 import { Children, cloneElement, isValidElement } from "react";
 import Link from "next/link";
 import CostCalculator from "./CostCalculator";
+import { AmazonButton, ProductCard } from "./gear";
 
 export function MdxLink({ href = "", children }) {
   if (href.startsWith("/")) {
@@ -154,4 +155,6 @@ export const mdxComponents = {
   NextLinks,
   NextLink,
   CostCalculator,
+  AmazonButton,
+  ProductCard,
 };
