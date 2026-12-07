@@ -70,7 +70,7 @@ function LatestArticleCard({ article }) {
           alt={article.coverAlt || article.title}
           width={article.coverWidth}
           height={article.coverHeight}
-          sizes="(min-width: 1280px) 40rem, (min-width: 960px) calc(100vw - 40rem), (min-width: 881px) calc(100vw - 6rem), calc(100vw - 2.5rem)"
+          sizes="(min-width: 1200px) 27.5rem, (min-width: 960px) calc(100vw - 40rem), (min-width: 881px) calc(100vw - 6rem), calc(100vw - 2.5rem)"
           preload
           style={{ width: "100%", height: "auto" }}
         />

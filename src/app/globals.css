@@ -465,11 +465,12 @@ a:hover { color: var(--color-accent-hover); }
 @media (min-width: 960px) {
   .hero-with-feature {
     display: grid;
-    /* The text column stays as wide as the h1 and dek max-widths.
-       The card takes the rest of the row. */
-    grid-template-columns: minmax(0, max-content) minmax(18rem, 1fr);
+    /* Text keeps the h1 and dek max widths. The card stays a narrow
+       companion on the right so the headline remains the focus. */
+    grid-template-columns: max-content minmax(16rem, 27.5rem);
     column-gap: var(--space-7);
     align-items: center;
+    justify-content: space-between;
   }
   .hero-with-feature .hero-copy,
   .hero-with-feature .hero-article {
@@ -477,6 +478,13 @@ a:hover { color: var(--color-accent-hover); }
   }
   .hero-with-feature .hero-article {
     margin-top: 0;
+  }
+  /* Shorter, wider crop. 35% keeps the pennants and the two figures
+     in frame and lets the lower bleachers fall outside the card. */
+  .hero-with-feature .hero-article-image {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 35%;
   }
 }
 
