@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
+import GlossaryText from "@/components/GlossaryText";
 import GuideLayout from "@/components/GuideLayout";
+import JsonLd from "@/components/JsonLd";
 import { formatDate, getArticle, listArticles, renderBody } from "@/lib/content";
+import { linkPlainText } from "@/lib/glossary-links";
 import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd } from "@/lib/schema";
 
 export function generateStaticParams() {
   const articles = listArticles();
@@ -44,6 +48,9 @@ export default async function ArticlePage({ params }) {
   const article = getArticle(slug);
   if (!article) notFound();
 
+  const linkedTerms = new Set();
+  const dekParts = article.dek ? linkPlainText(article.dek, linkedTerms) : null;
+
   const jsonLd =
     article.faq.length > 0
       ? {
@@ -62,14 +69,8 @@ export default async function ArticlePage({ params }) {
 
   return (
     <GuideLayout>
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
-      ) : null}
+      <JsonLd data={articleJsonLd(article)} />
+      {jsonLd ? <JsonLd data={jsonLd} /> : null}
       <div className="prose-block">
         {article.placeholder ? (
           <p className="sample-note">
@@ -77,7 +78,11 @@ export default async function ArticlePage({ params }) {
           </p>
         ) : null}
         <h1 className="page-title">{article.title}</h1>
-        {article.dek ? <p className="page-dek">{article.dek}</p> : null}
+        {dekParts ? (
+          <p className="page-dek">
+            <GlossaryText parts={dekParts} />
+          </p>
+        ) : null}
         <p className="page-meta">
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </p>
@@ -87,7 +92,7 @@ export default async function ArticlePage({ params }) {
           article.placeholder ? "guide-body" : "guide-body article-body"
         }
       >
-        {await renderBody(article.body)}
+        {await renderBody(article.body, { alreadyLinked: [...linkedTerms] })}
       </div>
     </GuideLayout>
   );

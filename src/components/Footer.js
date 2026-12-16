@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
 import { amazonAssociateFooter } from "@/lib/gear";
 import { homeNav, site, withGearNav } from "@/lib/site";
 
@@ -22,13 +22,12 @@ export default function Footer({ showGear = false }) {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link className="footer-logo" href="/" aria-label="First Team Parents home">
-            <Image
-              src="/logo-footer.png"
+            <BrandLogo
+              webp="/logo-footer.webp"
+              avif="/logo-footer.avif"
               alt="FTP"
-              width={405}
-              height={273}
-              unoptimized
-              style={{ height: "auto" }}
+              width={200}
+              height={135}
             />
           </Link>
           <div>

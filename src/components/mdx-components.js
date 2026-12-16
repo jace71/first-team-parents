@@ -9,14 +9,31 @@ import Link from "next/link";
 import CostCalculator from "./CostCalculator";
 import { AmazonButton, ProductCard } from "./gear";
 
-export function MdxLink({ href = "", children }) {
+function linkClass(className) {
+  return Array.isArray(className) ? className.join(" ") : className;
+}
+
+export function MdxLink({ href = "", children, className }) {
+  const classNameValue = linkClass(className);
   if (href.startsWith("/")) {
-    return <Link href={href}>{children}</Link>;
+    return (
+      <Link href={href} className={classNameValue}>
+        {children}
+      </Link>
+    );
   }
   if (href.startsWith("#")) {
-    return <a href={href}>{children}</a>;
+    return (
+      <a href={href} className={classNameValue}>
+        {children}
+      </a>
+    );
   }
-  return <a href={href}>{children}</a>;
+  return (
+    <a href={href} className={classNameValue}>
+      {children}
+    </a>
+  );
 }
 
 export function MdxH2({ children }) {

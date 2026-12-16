@@ -24,6 +24,7 @@ import * as devRuntime from "react/jsx-dev-runtime";
 import remarkGfm from "remark-gfm";
 import { amazonProductUrl } from "@/lib/affiliate";
 import { gearCategories } from "@/lib/gear";
+import { remarkGlossaryLinks } from "@/lib/glossary-links";
 import { mdxComponents } from "@/components/mdx-components";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
@@ -232,6 +233,14 @@ function readDocument(filePath, folder) {
       ? data.metaTitle.trim()
       : title;
 
+  let updated = "";
+  if (folder === "articles" && data.updated != null && String(data.updated).trim() !== "") {
+    updated = String(data.updated).trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(updated)) {
+      throw new Error(`${filePath} updated must be written as YYYY-MM-DD.`);
+    }
+  }
+
   const cover =
     folder === "articles"
       ? readCover(data, filePath)
@@ -245,6 +254,7 @@ function readDocument(filePath, folder) {
     dek: typeof data.dek === "string" ? data.dek.trim() : "",
     lede: typeof data.lede === "string" ? data.lede.trim() : "",
     date,
+    updated,
     placeholder: data.placeholder === true,
     faq: readFaq(data.faq, filePath),
     coverImage: cover.coverImage,
@@ -480,11 +490,12 @@ export function formatDate(iso) {
 // Compiles one file's body into React. Markdown tables, lists, and links
 // work, and the tags in mdxComponents (Card, Checklist, Next, CostCalculator,
 // and so on) are available with no import line in the file.
-export async function renderBody(source) {
+// `onGlossary` keeps a term from linking to its own card on /glossary.
+export async function renderBody(source, { onGlossary = false, alreadyLinked = [] } = {}) {
   const development = process.env.NODE_ENV === "development";
   const { default: Content } = await evaluate(source, {
     ...(development ? devRuntime : runtime),
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, [remarkGlossaryLinks, { onGlossary, alreadyLinked }]],
     development,
   });
 

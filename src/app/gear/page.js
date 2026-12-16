@@ -8,12 +8,15 @@ import { listReviews } from "@/lib/content";
 import { gearCategories, gearCategory } from "@/lib/gear";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Gear",
-  description:
-    "Short overviews of gear for baseball, softball, soccer, basketball, volleyball, and the sideline.",
-  path: "/gear",
-});
+export function generateMetadata() {
+  return pageMetadata({
+    title: "Gear",
+    description:
+      "Short overviews of gear for baseball, softball, soccer, basketball, volleyball, and the sideline.",
+    path: "/gear",
+    index: listReviews().length > 0,
+  });
+}
 
 export default function GearPage() {
   const reviews = listReviews();

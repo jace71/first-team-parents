@@ -152,6 +152,7 @@ a:hover { color: var(--color-accent-hover); }
   border-radius: var(--radius);
 }
 .brand:hover { color: inherit; }
+.brand picture { display: block; }
 .brand img {
   width: var(--logo-header);
   height: auto;
@@ -223,6 +224,7 @@ a:hover { color: var(--color-accent-hover); }
   gap: var(--space-4);
   min-width: 0;
 }
+.footer-logo picture { display: block; }
 .footer-logo img { width: var(--logo-footer); }
 .footer-name {
   font-family: var(--font-display);
@@ -942,6 +944,18 @@ tbody tr:last-child td { border-bottom: none; }
   margin-bottom: var(--space-6);
 }
 .guide-body > p { margin: 0 0 1rem; }
+a.glossary-link {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 0.2em;
+}
+a.glossary-link:hover {
+  color: var(--color-sage);
+  text-decoration-style: solid;
+  text-decoration-color: var(--color-sage);
+}
 /* Checklist is also a ul. Leave its own rules (no bullet, no extra indent)
    in charge so the sage checkbox is the only marker. */
 .guide-body > ul:not(.checklist),
@@ -1357,6 +1371,16 @@ h2.cost-title {
 .gear-grid .card .card-link { margin-top: auto; }
 .guide-main .card h2,
 .guide-main .card h3 { margin: 0 0 0.45rem; }
+.related-reading { margin-top: var(--space-7); }
+.related-reading h2 {
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+}
+.related-reading h2 a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+.related-reading h2 a:hover { color: var(--color-sage); }
 .gear-grid .card h3,
 .card-stack .card h3 { font-size: 1.125rem; }
 .card .kicker { margin-bottom: 0.45rem; }

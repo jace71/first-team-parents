@@ -72,6 +72,12 @@ export const chapters = [
 
 export const articlesNav = { href: "/articles", label: "Articles" };
 
+// Longer articles that belong under a chapter. The chapter page shows the
+// card only when that article file exists.
+export const relatedArticles = {
+  costs: "travel-baseball-cost-per-year",
+};
+
 // The layout adds this to the header and footer only when a published
 // review exists. The pages themselves stay up either way.
 export const gearNav = { href: "/gear", label: "Gear", key: "gear" };

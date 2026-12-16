@@ -6,7 +6,8 @@ import { chapters } from "@/lib/site";
 // Home, each chapter that has a file, any other real content page, the
 // articles index, and each article. A chapter with no file still renders
 // the “still being written” page and is left out. /more is left out too.
-// Gear index and category pages are always listed. Draft reviews are not.
+// Gear index and category pages are listed only once that page has a
+// published review. Draft reviews are not listed. Published review pages are.
 export default function sitemap() {
   const pages = listPages();
   const written = new Set(pages.map((page) => page.slug));
@@ -28,6 +29,7 @@ export default function sitemap() {
 
   const articles = listArticles();
   const reviews = listReviews();
+  const categoriesWithReviews = new Set(reviews.map((review) => review.category));
 
   return [
     entry("/", { changeFrequency: "weekly", priority: 1 }),
@@ -41,13 +43,17 @@ export default function sitemap() {
         priority: 0.6,
       }),
     ),
-    entry("/gear", { changeFrequency: "weekly", priority: 0.7 }),
-    ...gearCategories.map((category) =>
-      entry(`/gear/${category.slug}`, {
-        changeFrequency: "weekly",
-        priority: 0.6,
-      }),
-    ),
+    ...(reviews.length > 0
+      ? [entry("/gear", { changeFrequency: "weekly", priority: 0.7 })]
+      : []),
+    ...gearCategories
+      .filter((category) => categoriesWithReviews.has(category.slug))
+      .map((category) =>
+        entry(`/gear/${category.slug}`, {
+          changeFrequency: "weekly",
+          priority: 0.6,
+        }),
+      ),
     ...reviews.map((review) =>
       entry(`/gear/${review.category}/${review.slug}`, {
         lastModified: review.date,

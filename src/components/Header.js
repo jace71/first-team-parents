@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
 import { chapters, homeNav, shortNav, withGearNav, withGearShortNav } from "@/lib/site";
 
 function isCurrent(item, pathname, isHome) {
@@ -41,14 +41,13 @@ function HeaderBar({ pathname, showGear }) {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="First Team Parents home">
-          <Image
-            src="/logo-header.png"
+          <BrandLogo
+            webp="/logo-header.webp"
+            avif="/logo-header.avif"
             alt="First Team Parents"
-            width={809}
-            height={546}
-            unoptimized
-            preload
-            style={{ height: "auto" }}
+            width={360}
+            height={243}
+            loading="eager"
           />
         </Link>
         <button
