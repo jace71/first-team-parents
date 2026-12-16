@@ -25,10 +25,12 @@ export async function generateMetadata({ params }) {
       robots: { index: false, follow: false },
     };
   }
+  const index = listReviews().some((review) => review.category === category.slug);
   return pageMetadata({
     title: category.label,
     description: category.description,
     path: `/gear/${category.slug}`,
+    index,
   });
 }
 

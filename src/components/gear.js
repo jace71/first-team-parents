@@ -1,18 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import { affiliateLinkRel, amazonProductUrl } from "@/lib/affiliate";
 import { affiliateDisclosure, usedItLabel } from "@/lib/gear";
 
-export function JsonLd({ data }) {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
-}
+export { JsonLd };
 
 export function AffiliateDisclosure() {
   return (

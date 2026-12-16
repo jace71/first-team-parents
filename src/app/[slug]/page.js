@@ -1,9 +1,14 @@
 import { notFound } from "next/navigation";
 import ComingSoon from "@/components/ComingSoon";
+import GlossaryText from "@/components/GlossaryText";
 import GuideLayout from "@/components/GuideLayout";
-import { getPage, listPages, renderBody } from "@/lib/content";
+import { JsonLd } from "@/components/gear";
+import RelatedReading from "@/components/RelatedReading";
+import { getArticle, getPage, listPages, renderBody } from "@/lib/content";
+import { linkPlainText } from "@/lib/glossary-links";
+import { breadcrumbJsonLd } from "@/lib/gear";
 import { pageMetadata, unlistedSlugs } from "@/lib/seo";
-import { chapterLabel, plannedPages } from "@/lib/site";
+import { chapterIndex, chapterLabel, plannedPages, relatedArticles } from "@/lib/site";
 
 // One route for every file in content/pages, plus a coming-soon page for
 // each chapter that does not have a file yet.
@@ -52,15 +57,48 @@ export default async function Page({ params }) {
   const kicker = chapterLabel(slug);
 
   if (page) {
+    const relatedSlug = relatedArticles[slug];
+    const related = relatedSlug ? getArticle(relatedSlug) : null;
+    const onGlossary = slug === "glossary";
+    const linkedTerms = new Set();
+    const dekParts = page.dek
+      ? linkPlainText(page.dek, linkedTerms, { onGlossary })
+      : null;
+    const ledeParts = page.lede
+      ? linkPlainText(page.lede, linkedTerms, { onGlossary })
+      : null;
+    const breadcrumbs =
+      chapterIndex(slug) >= 0
+        ? breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: page.title, path: `/${slug}` },
+          ])
+        : null;
+
     return (
       <GuideLayout slug={slug}>
+        {breadcrumbs ? <JsonLd data={breadcrumbs} /> : null}
         <div className="prose-block">
           {kicker ? <p className="chapter-kicker">{kicker}</p> : null}
           <h1 className="page-title">{page.title}</h1>
-          {page.dek ? <p className="page-dek">{page.dek}</p> : null}
-          {page.lede ? <p className="page-lede">{page.lede}</p> : null}
+          {dekParts ? (
+            <p className="page-dek">
+              <GlossaryText parts={dekParts} />
+            </p>
+          ) : null}
+          {ledeParts ? (
+            <p className="page-lede">
+              <GlossaryText parts={ledeParts} />
+            </p>
+          ) : null}
         </div>
-        <div className="guide-body">{await renderBody(page.body)}</div>
+        <div className="guide-body">
+          {await renderBody(page.body, {
+            onGlossary,
+            alreadyLinked: [...linkedTerms],
+          })}
+        </div>
+        {related ? <RelatedReading article={related} /> : null}
       </GuideLayout>
     );
   }

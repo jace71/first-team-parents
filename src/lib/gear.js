@@ -60,7 +60,7 @@ export function breadcrumbJsonLd(crumbs) {
       "@type": "ListItem",
       position: index + 1,
       name: crumb.name,
-      item: `${siteUrl}${crumb.path}`,
+      item: crumb.path === "/" ? siteUrl : `${siteUrl}${crumb.path}`,
     })),
   };
 }
